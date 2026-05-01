@@ -1,0 +1,16 @@
+{
+  "name": "firefox-sync-tab-manager",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "web-ext run --source-dir=src --firefox=firefoxdeveloperedition --pref=extensions.experiments.enabled=true",
+    "format": "oxfmt",
+    "package": "mkdir -p dist && cd src && zip -r ../dist/ksh-tab-manager.zip ."
+  },
+  "devDependencies": {
+    "@types/webextension-polyfill": "0.12.5",
+    "oxfmt": "0.47.0",
+    "typescript": "6.0.3",
+    "web-ext": "10.1.0"
+  }
+}

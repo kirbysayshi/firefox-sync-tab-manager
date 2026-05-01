@@ -1,0 +1,40 @@
+[
+  {
+    "namespace": "experiments.fxa",
+    "functions": [
+      {
+        "name": "getLocalDevice",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "getRemoteDevices",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "getFaviconDataUrls",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "urls",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        ]
+      },
+      {
+        "name": "closeTab",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "deviceId", "type": "string" },
+          { "name": "url", "type": "string" }
+        ]
+      }
+    ]
+  }
+]

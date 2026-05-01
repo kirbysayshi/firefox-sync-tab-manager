@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>KSH Tab Manager</title>
+    <link rel="stylesheet" href="manager.css" />
+  </head>
+  <body>
+    <header>
+      <h1>KSH Tab Manager</h1>
+      <button id="refresh" type="button">Refresh</button>
+    </header>
+    <main id="root">
+      <p class="status">Loading…</p>
+    </main>
+    <template id="device-template">
+      <details class="device">
+        <summary>
+          <h2>
+            <span class="device-name"></span>
+            <span class="device-type"></span>
+            <span class="device-count"></span>
+          </h2>
+        </summary>
+        <ul class="tabs"></ul>
+      </details>
+    </template>
+    <template id="tab-template">
+      <li class="tab">
+        <img class="favicon" alt="" />
+        <div class="meta">
+          <div class="title"></div>
+          <a class="url"></a>
+        </div>
+        <button class="copy" type="button" title="Copy title and URL">
+          📋
+        </button>
+        <button class="close" type="button" title="Close tab">✕</button>
+        <span class="row-status" hidden></span>
+      </li>
+    </template>
+    <script src="manager.js" type="module"></script>
+  </body>
+</html>
