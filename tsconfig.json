@@ -13,18 +13,13 @@
     "target": "esnext",
     "types": ["@types/webextension-polyfill"],
     "lib": ["esnext", "dom"],
-    
+
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
     // and npm install -D @types/node
 
     "noEmit": true,
-
-    // Other Outputs
-    // "sourceMap": true,
-    // "declaration": true,
-    // "declarationMap": true,
 
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,

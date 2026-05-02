@@ -1,21 +1,26 @@
 'use strict';
 
-const lazy = {};
+const lazy = /** @type {LazyFxaAPI} */ ({});
 ChromeUtils.defineESModuleGetters(lazy, {
   Weave: 'resource://services-sync/main.sys.mjs',
   PlacesUtils: 'resource://gre/modules/PlacesUtils.sys.mjs',
 });
-ChromeUtils.defineLazyGetter(lazy, 'fxAccounts', () =>
-  ChromeUtils.importESModule(
-    'resource://gre/modules/FxAccounts.sys.mjs',
-  ).getFxAccountsSingleton(),
+ChromeUtils.defineLazyGetter(
+  lazy,
+  'fxAccounts',
+  () =>
+    /** @type {{ getFxAccountsSingleton(): FxAccountsAPI }} */ (
+      ChromeUtils.importESModule('resource://gre/modules/FxAccounts.sys.mjs')
+    ).getFxAccountsSingleton(),
 );
 ChromeUtils.defineLazyGetter(
   lazy,
   'weaveXPCService',
   () =>
-    Cc['@mozilla.org/weave/service;1'].getService(Ci.nsISupports)
-      .wrappedJSObject,
+    /** @type {WeaveXPCService} */ (
+      Cc['@mozilla.org/weave/service;1'].getService(Ci.nsISupports)
+        .wrappedJSObject
+    ),
 );
 
 async function ensureDeviceList() {
@@ -27,6 +32,7 @@ async function ensureDeviceList() {
   return list || [];
 }
 
+/** @param {string | undefined} icon */
 function safeIcon(icon) {
   // moz-extension:// pages can't load page-icon: or moz-remote-image://. Only
   // pass through icons we know browsers can render directly.
@@ -34,6 +40,7 @@ function safeIcon(icon) {
   return /^(https?:|data:)/i.test(icon) ? icon : '';
 }
 
+/** @param {string} clientId */
 function fxaDeviceForSyncClient(clientId) {
   try {
     const fxaId =
@@ -43,12 +50,15 @@ function fxaDeviceForSyncClient(clientId) {
       lazy.fxAccounts.device.recentDeviceList?.find((d) => d.id === fxaId) ||
       null
     );
-  } catch (e) {
+  } catch {
     return null;
   }
 }
 
-this.fxa = class extends ExtensionAPI {
+/** @type {{ fxa?: typeof ExtensionAPI }} */ (
+  /** @type {unknown} */ (this)
+).fxa = class extends ExtensionAPI {
+  /** @override */
   getAPI() {
     return {
       experiments: {
@@ -70,6 +80,7 @@ this.fxa = class extends ExtensionAPI {
             const engine = lazy.Weave.Service.engineManager.get('tabs');
             if (!engine) return [];
             const clients = await engine.getAllClients();
+            /** @type {FxaRemoteDevice[]} */
             const out = [];
             for (const client of clients) {
               if (
@@ -79,6 +90,7 @@ this.fxa = class extends ExtensionAPI {
               }
               const fxaDevice = fxaDeviceForSyncClient(client.id);
               if (!fxaDevice || fxaDevice.isCurrentDevice) continue;
+              /** @type {FxaRemoteTab[]} */
               const tabs = [];
               for (const t of client.tabs) {
                 const url = t.urlHistory && t.urlHistory[0];
@@ -106,6 +118,7 @@ this.fxa = class extends ExtensionAPI {
             return out;
           },
 
+          /** @param {string[]} urls */
           async getFaviconDataUrls(urls) {
             const entries = await Promise.all(
               urls.map(async (url) => {
@@ -113,15 +126,22 @@ this.fxa = class extends ExtensionAPI {
                   const uri = Services.io.newURI(url);
                   const fav =
                     await lazy.PlacesUtils.favicons.getFaviconForPage(uri);
-                  return [url, fav?.dataURI?.spec || null];
-                } catch (e) {
-                  return [url, null];
+                  return /** @type {[string, string | null]} */ ([
+                    url,
+                    fav?.dataURI?.spec || null,
+                  ]);
+                } catch {
+                  return /** @type {[string, string | null]} */ ([url, null]);
                 }
               }),
             );
             return Object.fromEntries(entries);
           },
 
+          /**
+           * @param {string} deviceId
+           * @param {string} url
+           */
           async closeTab(deviceId, url) {
             const devices = await ensureDeviceList();
             const target = devices.find((d) => d.id === deviceId);

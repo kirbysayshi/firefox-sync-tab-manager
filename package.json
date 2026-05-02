@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "web-ext run --source-dir=src --firefox=firefoxdeveloperedition --pref=extensions.experiments.enabled=true",
+    "lint": "tsc --noEmit && oxlint --fix",
     "format": "oxfmt",
-    "package": "mkdir -p dist && cd src && zip -r ../dist/ksh-tab-manager.zip ."
+    "package": "web-ext build --source-dir src --overwrite-dest --filename ksh_tab_manager-0.1.0.xpi"
   },
   "devDependencies": {
     "@types/webextension-polyfill": "0.12.5",
     "oxfmt": "0.47.0",
+    "oxlint": "1.62.0",
     "typescript": "6.0.3",
     "web-ext": "10.1.0"
   }

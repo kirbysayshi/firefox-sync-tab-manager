@@ -1,3 +1,5 @@
 node_modules
 .claude
 *.tsbuildinfo
+.env
+web-ext-artifacts

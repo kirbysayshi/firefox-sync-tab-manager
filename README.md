@@ -1,17 +1,24 @@
 # KSH Tab Manager
 
-Local Firefox add-on. Full-page UI for managing synced tabs across devices, including remote close (works against Firefox iOS via the FxA `close-uri` command).
+Local Firefox add-on for managing Firefox Sync Tabs: copy/paste the url, easily close them, see the favicon for each, etc. Most of this is provided or possible within Firefox, but...
 
-## Install into your running Firefox (recommended)
+- Sync Sidebar doesn't feature the "close" button
+- Hamburger menu (click burger -> click [account name] -> scroll tabs) is several clicks and a modal. Not ideal for cleaning up hundreds of tabs.
 
-1. In your Firefox profile, open `about:config` and set `extensions.experiments.enabled` to `true`. Required because this add-on uses a WebExtension Experiment to call into FxA. Honored only on Developer Edition / Nightly.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. **Load Temporary Add-on…** → pick `src/manifest.json` from this repo.
-4. Click the toolbar icon → manager tab opens.
+## Install finalized xpi into local Firefox Developer Edition
 
-After source edits, click **Reload** next to the entry on the same `about:debugging` page.
+1. about:config -> `xpinstall.signatures.required = false`
+2. `pnpm run package`
+3. Drag [./web-ext-artifacts/ksh_tab_manager-x.x.x.xpi]() to Firefox to install.
 
-The temp-load goes away when Firefox restarts; reload it when needed.
+## Dev using existing Firefox
+
+1. `about:config` -> `extensions.experiments.enabled = true`. This only works on Developer Edition / Nightly.
+2. Open `about:debugging#/runtime/this-firefox`,
+3. **Load Temporary Add-on…** -> open [`./src/manifest.json`]()
+4. Click the toolbar icon -> manager tab opens.
+
+After source edits, **Reload** on `about:debugging` page. Or cmd+R works too for non-manifest changes.
 
 ## Alternative: fresh-profile dev loop
 
@@ -20,12 +27,7 @@ pnpm install
 pnpm dev
 ```
 
-Launches Developer Edition with a throwaway profile and the add-on auto-reloading on file changes. You'll need to sign into Firefox Sync inside that profile to see remote devices, so this is mostly useful for code iteration, not daily use.
+## Notes
 
-## Files
-
-- `src/manifest.json` — MV2 manifest, registers the experiment + toolbar action.
-- `src/background.js` — toolbar click → opens/focuses the manager tab.
-- `src/experiments/fxa.{json,js}` — privileged API: `getLocalDevice`, `getRemoteDevices`, `closeTab`. Wraps `SyncedTabs.getTabClients()` and `fxAccounts.commands.closeTab.sendCloseTabsCommand()`.
-- `src/manager/` — full-page UI.
-- `reference/` — Firefox source snippets used to pin the experiment API; not part of the add-on.
+- [`./reference/`]() — Firefox source snippets used to understand the API, not used.
+- This uses priviledged/experimental APIs. Therefore it will not be accepted by Mozilla for signing and install into other browsers.
