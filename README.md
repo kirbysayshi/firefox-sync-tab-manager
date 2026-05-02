@@ -30,4 +30,4 @@ pnpm dev
 ## Notes
 
 - [`./reference/`]() — Firefox source snippets used to understand the API, not used.
-- This uses priviledged/experimental APIs. Therefore it will not be accepted by Mozilla for signing and install into other browsers.
+- This uses priviledged/experimental APIs. Therefore it will not be accepted by Mozilla for signing.
